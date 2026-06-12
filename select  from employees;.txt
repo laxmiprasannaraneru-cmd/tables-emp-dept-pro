@@ -1,0 +1,128 @@
+select * from employees;
++--------+----------+---------+----------+
+| emp_id | emp_name | dept_id | Salary   |
++--------+----------+---------+----------+
+|    101 | ravi     |       1 | 50000.00 |
+|    102 | priya    |       2 | 45000.00 |
+|    103 | arjun    |       1 | 60000.00 |
+|    104 | sneha    |       4 | 55000.00 |
+|    105 | kiran    |    NULL | 65000.00 |
++--------+----------+---------+----------+
+
+
+select * from departments;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+|       1 | IT        |
+|       2 | HR        |
+|       3 | FINANCE   |
+|       4 | SALES     |
++---------+-----------+
+
+
+
+select employees.emp_name,employees.emp_id,employees.salary from employees  inner join departments on employees.dept_id=departments.dept_id;
++----------+--------+----------+
+| emp_name | emp_id | salary   |
++----------+--------+----------+
+| ravi     |    101 | 50000.00 |
+| priya    |    102 | 45000.00 |
+| arjun    |    103 | 60000.00 |
+| sneha    |    104 | 55000.00 |
++----------+--------+----------+
+
+
+
+select employees.emp_name,departments.dept_name from employees inner join departments on employees.dept_id=departments.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| ravi     | IT        |
+| priya    | HR        |
+| arjun    | IT        |
+| sneha    | SALES     |
++----------+-----------+
+
+ select employees.emp_name,employees.emp_name,employees.salary,employees.emp_id from employees left  join departments on  employees.dept_id=departments.dept_id;
++----------+----------+----------+--------+
+| emp_name | emp_name | salary   | emp_id |
++----------+----------+----------+--------+
+| ravi     | ravi     | 50000.00 |    101 |
+| priya    | priya    | 45000.00 |    102 |
+| arjun    | arjun    | 60000.00 |    103 |
+| sneha    | sneha    | 55000.00 |    104 |
+| kiran    | kiran    | 65000.00 |    105 |
++----------+----------+----------+--------+
+
+select employees.emp_name,employees.salary,employees.emp_id from employees where dept_id is null;
++----------+----------+--------+
+| emp_name | salary   | emp_id |
++----------+----------+--------+
+| kiran    | 65000.00 |    105 |
++----------+----------+--------+
+
+select employees.emp_name,departments.dept_name from departments right join employees on  employees.dept_id=departments.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| ravi     | IT        |
+| priya    | HR        |
+| arjun    | IT        |
+| sneha    | SALES     |
+| kiran    | NULL      |
++----------+-----------+
+
+
+ 
+
+select departments.dept_name,projects.project_name from departments inner join projects on departments.dept_id=projects.dept_id;
++-----------+--------------------+
+| dept_name | project_name       |
++-----------+--------------------+
+| IT        | crm system         |
+| HR        | recruitment portal |
+| FINANCE   | payroll system     |
+| SALES     | sales dashboard    |
++-----------+--------------------+
+
+
+ select projects.project_name,departments.dept_name from projects left join departments on projects.dept_id=departments.dept_id;
++--------------------+-----------+
+| project_name       | dept_name |
++--------------------+-----------+
+| crm system         | IT        |
+| recruitment portal | HR        |
+| payroll system     | FINANCE   |
+| sales dashboard    | SALES     |
+| inventory app      | NULL      |
++--------------------+-----------+
+
+
+
+select employees.emp_name,departments.dept_name,projects.project_name from employees inner join departments on employees.dept_id=departments.dept_id inner join projects on projects.dept_id=departments.dept_id;
++----------+-----------+--------------------+
+| emp_name | dept_name | project_name       |
++----------+-----------+--------------------+
+| arjun    | IT        | crm system         |
+| ravi     | IT        | crm system         |
+| priya    | HR        | recruitment portal |
+| sneha    | SALES     | sales dashboard    |
++----------+-----------+--------------------+
+
+select d.dept_name from departments d left join employees e on d.dept_id=e.dept_id where e.emp_id is NULL;
++-----------+
+| dept_name |
++-----------+
+| FINANCE   |
++-----------+
+
+
+
+
+
+
+
+
+
+
